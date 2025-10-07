@@ -35,18 +35,6 @@ int seconds = 0;
 //are you hit
 int stuntime = 100;
 int hearts = 0;
-//sound
-//import processing.core.PApplet;
-//import processing.sound.*;
-//SoundFile music;
-
-//import ddf.minim.*;
-//Minim minim;
-//AudioPlayer music, ow;
-
-//import arb.soundcipher.*;
-//SoundCipher sc = new SoundCipher(this);
-//AudioClip music;
 
 void setup(){
   size(1000,600);
@@ -64,19 +52,7 @@ void setup(){
   infinity = loadImage("infinity.png");
   insane = loadImage("virtuallyinsane.png");
   skull = loadImage("skull.png");
-  jaykayheart = loadImage("jaykayheart.png");
-  //music = new SoundFile(this, "virtualinsanity.mp3");
-  //println(music.isloaded());
-  //music.play();
-
-  
-  //minim = new Minim(this);
-  //music = minim.loadFile("virtualinsanity.mp3");
-  //ow = minim.loadFile("ow.mp3");
-  //music.play();
-
-  //music = sc.loadAudioClip("virtualinsanity.mp3");
-  
+  jaykayheart = loadImage("jaykayheart.png");  
 }
 
 void draw(){
@@ -108,9 +84,11 @@ void draw(){
 
 void thegame(){
   if(game == 0){
+    //displays title screen
     if(titlescreen == true){
       title();
     } else if(titlescreen == false){
+      //displays the main menu
       background(200,200,250);
       fill(0,0,50);
       textSize(30);
@@ -127,6 +105,7 @@ void thegame(){
       image(sit,800,350,250,150);
       image(infinity,800,400,150,100);
       textSize(20);
+      //checks for user selection
       if(mouseX > 75 && mouseX < 325){
         if(mouseY > 225 && mouseY < 525){
           fill(255,255,0);
@@ -197,6 +176,7 @@ void thegame(){
       
     }
   } else if (game == 1 && win == false){
+    //keeps game going while you have hearts
     if(hearts > 0){
       imageMode(CORNER);
       background(200,200,250);
@@ -204,11 +184,14 @@ void thegame(){
       allcouch();
       heart();
       time();
+      //game over if you run out of hearts
     } else if(hearts == 0){
       gameoverscreen();
+      //game win if you survive
     } else if(win == true){
       gamewinscreen();
     }
+    //hard mode
   } else if (game == 2 && win == false){
     if(hearts > 0){
       imageMode(CORNER);
@@ -220,6 +203,7 @@ void thegame(){
     if(hearts == 0){
       gameoverscreen();
     }
+    //infinite mode
   } else if (game == 3){
     imageMode(CORNER);
     background(200,200,250);
@@ -231,6 +215,7 @@ void thegame(){
   }
 }
 
+//infinite mode timer
 void infinitetimer(){
   timer = timer + 1;
   seconds = round(timer / 60);
@@ -238,6 +223,7 @@ void infinitetimer(){
   fill(0,0,50);
   text(seconds,500,50);
 }
+//normal and hard mode timer
 void time(){
   timer = timer + 1;
   seconds = round(timer / 60);
@@ -248,6 +234,7 @@ void time(){
     win = true;
   }
 }
+//hearts graphic
 void heart(){
   text("hearts:",35,11);
   if (hearts == 3){
@@ -263,7 +250,7 @@ void heart(){
     image(jaykayheart,0,10,50,50);
   }
 }
-//game over screen
+//game win screen
 void gamewinscreen(){
   background(200,200,250);
   textSize(40);
@@ -271,6 +258,7 @@ void gamewinscreen(){
   text("you are now on cloud 9",500,250);
 
 }
+//game over screen
 void gameoverscreen(){
   background(200,200,250);
   textSize(40);
@@ -288,7 +276,6 @@ void title(){
   text("virtual insanity the game",width/2,100);
   rectMode(CENTER);
   fill(255);
-  //rect(width/2,height/2+70,500,70);
   if(mouseX > 250 && mouseX < 750){
     if (mouseY > 335 && mouseY < 405){
       textSize(100);
@@ -308,8 +295,6 @@ void title(){
 
 
 //arrow keys move left and right
-
-
 void allmove(){
     if(stuntime < 10){
     stunmove();
@@ -411,7 +396,7 @@ void keyReleased(){
   }
 }
 
-
+//mouse pressed for title screen and main menu
 void mousePressed(){
   if(titlescreen == true){
     if(mouseX > 250 && mouseX < 750){
@@ -441,7 +426,7 @@ void mousePressed(){
 
 
 
-//all the couches oh my god
+//all the couches, created before learning about classes which probably would have made this simpler
 void allcouch(){
   if(start == true){
     couchX = 0;
@@ -531,11 +516,6 @@ void allcouch(){
   couchfall23();
   couchfall24();
   couchfall25();
-  //couchfall26();
-  //couchfall27();
-  //couchfall28();
-  //couchfall29();
-  //couchfall30();
 }
 void couchfall(){
 
